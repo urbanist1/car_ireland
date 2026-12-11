@@ -1,0 +1,145 @@
+year,area,status,pct
+2004,State,Yes,75.6
+2004,Urban areas,Yes,71.5
+2004,Rural areas,Yes,81.9
+2004,State,"No, cannot afford",11.9
+2004,Urban areas,"No, cannot afford",15.9
+2004,Rural areas,"No, cannot afford",5.7
+2004,State,"No, other reason",12.6
+2004,Urban areas,"No, other reason",12.7
+2004,Rural areas,"No, other reason",12.4
+2005,State,Yes,75.4
+2005,Urban areas,Yes,71.7
+2005,Rural areas,Yes,81.5
+2005,State,"No, cannot afford",12.2
+2005,Urban areas,"No, cannot afford",15.4
+2005,Rural areas,"No, cannot afford",6.8
+2005,State,"No, other reason",12.4
+2005,Urban areas,"No, other reason",12.9
+2005,Rural areas,"No, other reason",11.7
+2006,State,Yes,76.1
+2006,Urban areas,Yes,72.5
+2006,Rural areas,Yes,82.3
+2006,State,"No, cannot afford",11.5
+2006,Urban areas,"No, cannot afford",14.9
+2006,Rural areas,"No, cannot afford",5.8
+2006,State,"No, other reason",12.4
+2006,Urban areas,"No, other reason",12.7
+2006,Rural areas,"No, other reason",11.9
+2007,State,Yes,78.5
+2007,Urban areas,Yes,74.5
+2007,Rural areas,Yes,85.1
+2007,State,"No, cannot afford",9.8
+2007,Urban areas,"No, cannot afford",13.0
+2007,Rural areas,"No, cannot afford",4.4
+2007,State,"No, other reason",11.7
+2007,Urban areas,"No, other reason",12.5
+2007,Rural areas,"No, other reason",10.5
+2008,State,Yes,79.0
+2008,Urban areas,Yes,75.1
+2008,Rural areas,Yes,85.5
+2008,State,"No, cannot afford",10.4
+2008,Urban areas,"No, cannot afford",13.3
+2008,Rural areas,"No, cannot afford",5.5
+2008,State,"No, other reason",10.6
+2008,Urban areas,"No, other reason",11.6
+2008,Rural areas,"No, other reason",9.0
+2009,State,Yes,78.9
+2009,Urban areas,Yes,74.8
+2009,Rural areas,Yes,85.6
+2009,State,"No, cannot afford",10.4
+2009,Urban areas,"No, cannot afford",13.7
+2009,Rural areas,"No, cannot afford",5.2
+2009,State,"No, other reason",10.6
+2009,Urban areas,"No, other reason",11.5
+2009,Rural areas,"No, other reason",9.2
+2010,State,Yes,80.3
+2010,Urban areas,Yes,75.4
+2010,Rural areas,Yes,87.9
+2010,State,"No, cannot afford",10.0
+2010,Urban areas,"No, cannot afford",13.1
+2010,Rural areas,"No, cannot afford",5.2
+2010,State,"No, other reason",9.7
+2010,Urban areas,"No, other reason",11.6
+2010,Rural areas,"No, other reason",6.9
+2011,State,Yes,81.1
+2011,Urban areas,Yes,77.2
+2011,Rural areas,Yes,87.2
+2011,State,"No, cannot afford",9.6
+2011,Urban areas,"No, cannot afford",12.3
+2011,Rural areas,"No, cannot afford",5.2
+2011,State,"No, other reason",9.3
+2011,Urban areas,"No, other reason",10.4
+2011,Rural areas,"No, other reason",7.6
+2012,State,Yes,81.3
+2012,Urban areas,Yes,77.4
+2012,Rural areas,Yes,87.3
+2012,State,"No, cannot afford",9.6
+2012,Urban areas,"No, cannot afford",12.4
+2012,Rural areas,"No, cannot afford",5.3
+2012,State,"No, other reason",9.1
+2012,Urban areas,"No, other reason",10.2
+2012,Rural areas,"No, other reason",7.3
+2013,State,Yes,82.8
+2013,Urban areas,Yes,79.5
+2013,Rural areas,Yes,87.9
+2013,State,"No, cannot afford",8.8
+2013,Urban areas,"No, cannot afford",11.0
+2013,Rural areas,"No, cannot afford",5.6
+2013,State,"No, other reason",8.3
+2013,Urban areas,"No, other reason",9.5
+2013,Rural areas,"No, other reason",6.6
+2014,State,Yes,82.1
+2014,Urban areas,Yes,77.4
+2014,Rural areas,Yes,90.1
+2014,State,"No, cannot afford",8.6
+2014,Urban areas,"No, cannot afford",11.6
+2014,Rural areas,"No, cannot afford",3.7
+2014,State,"No, other reason",9.2
+2014,Urban areas,"No, other reason",11.0
+2014,Rural areas,"No, other reason",6.2
+2015,State,Yes,82.8
+2015,Urban areas,Yes,78.4
+2015,Rural areas,Yes,90.8
+2015,State,"No, cannot afford",8.2
+2015,Urban areas,"No, cannot afford",10.8
+2015,Rural areas,"No, cannot afford",3.5
+2015,State,"No, other reason",9.0
+2015,Urban areas,"No, other reason",10.9
+2015,Rural areas,"No, other reason",5.7
+2016,State,Yes,82.4
+2016,Urban areas,Yes,78.2
+2016,Rural areas,Yes,90.5
+2016,State,"No, cannot afford",7.6
+2016,Urban areas,"No, cannot afford",10.0
+2016,Rural areas,"No, cannot afford",3.1
+2016,State,"No, other reason",10.0
+2016,Urban areas,"No, other reason",11.8
+2016,Rural areas,"No, other reason",6.4
+2017,State,Yes,81.7
+2017,Urban areas,Yes,77.2
+2017,Rural areas,Yes,90.6
+2017,State,"No, cannot afford",8.3
+2017,Urban areas,"No, cannot afford",10.8
+2017,Rural areas,"No, cannot afford",3.3
+2017,State,"No, other reason",10.0
+2017,Urban areas,"No, other reason",12.0
+2017,Rural areas,"No, other reason",6.1
+2018,State,Yes,82.2
+2018,Urban areas,Yes,78.5
+2018,Rural areas,Yes,90.1
+2018,State,"No, cannot afford",7.5
+2018,Urban areas,"No, cannot afford",9.8
+2018,Rural areas,"No, cannot afford",2.6
+2018,State,"No, other reason",10.3
+2018,Urban areas,"No, other reason",11.7
+2018,Rural areas,"No, other reason",7.3
+2019,State,Yes,80.6
+2019,Urban areas,Yes,76.1
+2019,Rural areas,Yes,90.3
+2019,State,"No, cannot afford",7.9
+2019,Urban areas,"No, cannot afford",10.4
+2019,Rural areas,"No, cannot afford",2.4
+2019,State,"No, other reason",11.5
+2019,Urban areas,"No, other reason",13.5
+2019,Rural areas,"No, other reason",7.3

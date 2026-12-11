@@ -1,0 +1,68 @@
+name: Update dashboard
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"     # Mondays 06:17 UTC. Census tables change rarely; fleet and licence data monthly or yearly.
+  workflow_dispatch:          # adds a "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Fetch CSO tables and rebuild data
+        id: fetch
+        continue-on-error: true                # if CSO is down or a check fails, publish the data already committed
+        run: python scripts/build_data.py      # no local folder here, so tables come from the CSO PxStat API
+
+      - name: Note a failed refresh
+        if: steps.fetch.outcome == 'failure'
+        run: echo "::warning::CSO refresh failed or a data check failed. Publishing the last committed data."
+
+      - name: Commit refreshed data
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/processed site/data.js
+          git diff --cached --quiet || git commit -m "Update data [skip ci]"
+          git push
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/data
+          cp site/index.html site/app.js site/data.js site/d3.min.js site/d3-LICENSE.txt _site/
+          cp data/processed/*.csv _site/data/
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

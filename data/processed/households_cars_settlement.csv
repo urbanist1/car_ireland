@@ -1,0 +1,101 @@
+year,group,cars,households,share_pct,scheme
+2002,Rural & small towns,0,68401.0,13.7696,town_rural
+2002,Rural & small towns,1,198125.0,39.884,town_rural
+2002,Rural & small towns,2,181173.0,36.4714,town_rural
+2002,Rural & small towns,3+,49054.0,9.8749,town_rural
+2002,"Towns (1,500+)",0,208729.0,26.6622,town_rural
+2002,"Towns (1,500+)",1,325702.0,41.6039,town_rural
+2002,"Towns (1,500+)",2,205861.0,26.2959,town_rural
+2002,"Towns (1,500+)",3+,42572.0,5.438,town_rural
+2006,Rural & small towns,0,62651.0,11.3987,town_rural
+2006,Rural & small towns,1,191399.0,34.8231,town_rural
+2006,Rural & small towns,2,224559.0,40.8562,town_rural
+2006,Rural & small towns,3+,71023.0,12.9219,town_rural
+2006,"Towns (1,500+)",0,226126.0,24.7765,town_rural
+2006,"Towns (1,500+)",1,372850.0,40.8529,town_rural
+2006,"Towns (1,500+)",2,257173.0,28.1783,town_rural
+2006,"Towns (1,500+)",3+,56515.0,6.1923,town_rural
+2011,Rural & small towns,0,46302.0,7.8479,town_rural
+2011,Rural & small towns,1,214774.0,36.4029,town_rural
+2011,Rural & small towns,2,254239.0,43.092,town_rural
+2011,Rural & small towns,3+,74676.0,12.6571,town_rural
+2011,"Towns (1,500+)",0,210550.0,20.5105,town_rural
+2011,"Towns (1,500+)",1,453992.0,44.2252,town_rural
+2011,"Towns (1,500+)",2,301797.0,29.3992,town_rural
+2011,"Towns (1,500+)",3+,60208.0,5.8651,town_rural
+2016,Rural & small towns,0,43144.0,7.1355,town_rural
+2016,Rural & small towns,1,225338.0,37.2682,town_rural
+2016,Rural & small towns,2,264627.0,43.7662,town_rural
+2016,Rural & small towns,3+,71529.0,11.8301,town_rural
+2016,"Towns (1,500+)",0,214423.0,20.5646,town_rural
+2016,"Towns (1,500+)",1,471346.0,45.2053,town_rural
+2016,"Towns (1,500+)",2,302787.0,29.0394,town_rural
+2016,"Towns (1,500+)",3+,54122.0,5.1907,town_rural
+2022,Rural & small towns,0,36721.0,5.9401,town_rural
+2022,Rural & small towns,1,213463.0,34.5304,town_rural
+2022,Rural & small towns,2,270644.0,43.7802,town_rural
+2022,Rural & small towns,3+,97360.0,15.7493,town_rural
+2022,"Towns (1,500+)",0,208734.0,19.199,town_rural
+2022,"Towns (1,500+)",1,483516.0,44.4729,town_rural
+2022,"Towns (1,500+)",2,324072.0,29.8076,town_rural
+2022,"Towns (1,500+)",3+,70892.0,6.5205,town_rural
+2011,Dublin city & suburbs,0,97523.0,24.3181,settlement
+2011,Dublin city & suburbs,1,173133.0,43.172,settlement
+2011,Dublin city & suburbs,2,107432.0,26.789,settlement
+2011,Dublin city & suburbs,3+,22943.0,5.721,settlement
+2011,"Large towns (5,000+)",0,62988.0,17.1697,settlement
+2011,"Large towns (5,000+)",1,166772.0,45.4598,settlement
+2011,"Large towns (5,000+)",2,116377.0,31.7228,settlement
+2011,"Large towns (5,000+)",3+,20719.0,5.6477,settlement
+2011,Other cities,0,32830.0,21.5639,settlement
+2011,Other cities,1,65343.0,42.9196,settlement
+2011,Other cities,2,43634.0,28.6604,settlement
+2011,Other cities,3+,10438.0,6.8561,settlement
+2011,Rural (outside towns),0,29614.0,6.3343,settlement
+2011,Rural (outside towns),1,159595.0,34.1367,settlement
+2011,Rural (outside towns),2,212222.0,45.3933,settlement
+2011,Rural (outside towns),3+,66087.0,14.1357,settlement
+2011,"Small towns (under 5,000)",0,33897.0,14.8094,settlement
+2011,"Small towns (under 5,000)",1,103923.0,45.4034,settlement
+2011,"Small towns (under 5,000)",2,76371.0,33.3661,settlement
+2011,"Small towns (under 5,000)",3+,14697.0,6.421,settlement
+2016,Dublin city & suburbs,0,96963.0,24.0191,settlement
+2016,Dublin city & suburbs,1,178182.0,44.1382,settlement
+2016,Dublin city & suburbs,2,107027.0,26.5121,settlement
+2016,Dublin city & suburbs,3+,21519.0,5.3306,settlement
+2016,"Large towns (5,000+)",0,64182.0,17.2005,settlement
+2016,"Large towns (5,000+)",1,173733.0,46.5596,settlement
+2016,"Large towns (5,000+)",2,117137.0,31.3922,settlement
+2016,"Large towns (5,000+)",3+,18089.0,4.8478,settlement
+2016,Other cities,0,35311.0,22.5928,settlement
+2016,Other cities,1,68210.0,43.6424,settlement
+2016,Other cities,2,43575.0,27.8803,settlement
+2016,Other cities,3+,9197.0,5.8845,settlement
+2016,Rural (outside towns),0,26161.0,5.4701,settlement
+2016,Rural (outside towns),1,167014.0,34.9217,settlement
+2016,Rural (outside towns),2,221187.0,46.249,settlement
+2016,Rural (outside towns),3+,63891.0,13.3592,settlement
+2016,"Small towns (under 5,000)",0,34950.0,14.8132,settlement
+2016,"Small towns (under 5,000)",1,109545.0,46.4296,settlement
+2016,"Small towns (under 5,000)",2,78488.0,33.2664,settlement
+2016,"Small towns (under 5,000)",3+,12955.0,5.4908,settlement
+2022,Dublin city & suburbs,0,98052.0,23.789,settlement
+2022,Dublin city & suburbs,1,181747.0,44.0947,settlement
+2022,Dublin city & suburbs,2,107550.0,26.0933,settlement
+2022,Dublin city & suburbs,3+,24825.0,6.0229,settlement
+2022,"Large towns (5,000+)",0,63100.0,15.3875,settlement
+2022,"Large towns (5,000+)",1,185272.0,45.1804,settlement
+2022,"Large towns (5,000+)",2,134538.0,32.8084,settlement
+2022,"Large towns (5,000+)",3+,27162.0,6.6237,settlement
+2022,Other cities,0,32145.0,20.5704,settlement
+2022,Other cities,1,67609.0,43.2648,settlement
+2022,Other cities,2,45171.0,28.9061,settlement
+2022,Other cities,3+,11343.0,7.2587,settlement
+2022,Rural (outside towns),0,22530.0,4.5544,settlement
+2022,Rural (outside towns),1,160107.0,32.3653,settlement
+2022,Rural (outside towns),2,225788.0,45.6426,settlement
+2022,Rural (outside towns),3+,86262.0,17.4377,settlement
+2022,"Small towns (under 5,000)",0,29628.0,12.7596,settlement
+2022,"Small towns (under 5,000)",1,102244.0,44.0325,settlement
+2022,"Small towns (under 5,000)",2,81669.0,35.1717,settlement
+2022,"Small towns (under 5,000)",3+,18660.0,8.0361,settlement

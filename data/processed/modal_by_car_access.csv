@@ -1,0 +1,15 @@
+household,mode,workers,share_pct,year
+Car(s) in household,Bus,70547.0,4.6125,2006
+Car(s) in household,Car driver,1033718.0,67.5863,2006
+Car(s) in household,Car passenger,85070.0,5.562,2006
+Car(s) in household,Cycle,23112.0,1.5111,2006
+Car(s) in household,Other,148750.0,9.7255,2006
+Car(s) in household,Rail / Luas,42899.0,2.8048,2006
+Car(s) in household,Walk,125383.0,8.1978,2006
+No car in household,Bus,40312.0,22.9442,2006
+No car in household,Car driver,16842.0,9.5859,2006
+No car in household,Car passenger,17081.0,9.7219,2006
+No car in household,Cycle,12131.0,6.9045,2006
+No car in household,Other,7654.0,4.3564,2006
+No car in household,Rail / Luas,10160.0,5.7827,2006
+No car in household,Walk,71516.0,40.7044,2006

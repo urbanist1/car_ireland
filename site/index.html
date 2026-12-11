@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cars and car ownership in Ireland</title>
+<meta name="description" content="How car ownership, two-car households and travel choices in Ireland have changed since 1985, from CSO data.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --muted: #b5b5b5;
+  --c0: #84b9f3; --c1: #338ced; --c2: #1b64be; --c3: #0e3d7e;
+  --q1: #cce3fd; --q2: #84b9f3; --q3: #338ced; --q4: #1b64be; --q5: #0e3d7e;
+  --up: #006c10; --down: #b32d2e; --accent-wash: rgba(37,125,224,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --muted: #5c5c5c;
+    --c0: #1757ac; --c1: #2370cd; --c2: #519ced; --c3: #9dc8f7;
+    --q1: #1d2a3a; --q2: #1757ac; --q3: #2370cd; --q4: #519ced; --q5: #b6d5f8;
+    --up: #53c556; --down: #eb6263; --accent-wash: rgba(51,140,237,0.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --muted: #5c5c5c;
+  --c0: #1757ac; --c1: #2370cd; --c2: #519ced; --c3: #9dc8f7;
+  --q1: #1d2a3a; --q2: #1757ac; --q3: #2370cd; --q4: #519ced; --q5: #b6d5f8;
+  --up: #53c556; --down: #eb6263; --accent-wash: rgba(51,140,237,0.14);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+header.top { padding: 32px 0 8px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; letter-spacing: -0.01em; }
+.lede { color: var(--ink-2); margin: 0; max-width: 820px; }
+.meta { color: var(--ink-2); font-size: 13px; margin-top: 10px; }
+.meta a { color: inherit; }
+nav.toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+nav.toc a { font-size: 13px; color: var(--ink); text-decoration: none; padding: 5px 11px; border-radius: 999px;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--ring); }
+nav.toc a:hover { background: var(--accent-wash); }
+
+/* Stat tiles */
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 20px 0 8px; }
+.kpi { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 14px 16px; }
+.kpi .label { font-size: 13px; color: var(--ink-2); }
+.kpi .value { font-size: 28px; font-weight: 600; line-height: 1.15; margin-top: 4px; }
+.kpi.hero .value { font-size: 48px; }
+.kpi .delta { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.kpi .delta b { font-weight: 600; color: var(--ink); }
+
+/* Filter row */
+.filters { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter: blur(6px); padding: 10px 0; margin: 12px 0 0; border-bottom: 1px solid var(--grid); }
+.filters .wrap { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.filters label { font-size: 13px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
+select, .seg button { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 5px 8px; }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; cursor: pointer; padding: 5px 10px; }
+.seg button + button { border-left: 1px solid var(--axis); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.theme-btn { margin-left: auto; }
+
+section { padding: 28px 0 4px; }
+section > h2 { font-size: 21px; margin: 0 0 4px; font-weight: 650; }
+section > p.intro { color: var(--ink-2); margin: 0 0 16px; max-width: 860px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 16px 18px 12px;
+  min-width: 0; display: flex; flex-direction: column; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { font-size: 15px; margin: 0; font-weight: 600; }
+.card .sub { font-size: 13px; color: var(--ink-2); margin: 3px 0 8px; }
+.card .take { font-size: 14px; margin: 2px 0 10px; }
+.chart { position: relative; width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.legend i.line { width: 14px; height: 2px; border-radius: 1px; }
+.card footer { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: auto; padding-top: 8px;
+  font-size: 12px; color: var(--ink-2); }
+.card footer button { font: inherit; font-size: 12px; color: var(--ink-2); background: none; border: 1px solid var(--grid);
+  border-radius: 6px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+.card footer button:hover { color: var(--ink); border-color: var(--axis); }
+.tbl { overflow: auto; max-height: 320px; margin-top: 8px; display: none; }
+.tbl.open { display: block; }
+.tbl table { border-collapse: collapse; font-size: 12.5px; width: 100%; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+
+svg { display: block; overflow: visible; }
+svg text { fill: var(--ink-2); font-size: 11.5px; font-family: inherit; }
+svg .axis line, svg .axis path { stroke: var(--axis); }
+svg .grid line { stroke: var(--grid); }
+svg .tick text { font-variant-numeric: tabular-nums; }
+svg .lbl { fill: var(--ink); font-size: 12px; }
+svg .lbl-strong { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.hit { fill: transparent; cursor: default; }
+.sel-outline { stroke: var(--ink); stroke-width: 2px; }
+
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ring), 0 6px 20px rgba(0,0,0,0.14); border-radius: 8px; padding: 8px 10px;
+  font-size: 12.5px; min-width: 140px; max-width: 280px; opacity: 0; transition: opacity .08s; }
+#tip .t { color: var(--ink-2); margin-bottom: 4px; }
+#tip .r { display: flex; align-items: center; gap: 7px; justify-content: space-between; }
+#tip .r .k { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+#tip .r .k i { width: 12px; height: 2px; display: inline-block; border-radius: 1px; }
+#tip .r .k i.box { width: 9px; height: 9px; border-radius: 2px; }
+#tip .r strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.notes { font-size: 13px; color: var(--ink-2); }
+.notes h3 { color: var(--ink); font-size: 15px; }
+.notes table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.notes td, .notes th { text-align: left; border-bottom: 1px solid var(--grid); padding: 4px 6px; vertical-align: top; }
+.notes a { color: inherit; }
+.notes td:last-child { white-space: nowrap; }
+footer.page { padding: 24px 0 40px; }
+
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi.hero { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .filters { position: static; } .grid { grid-template-columns: 1fr; } h1 { font-size: 23px; } .theme-btn { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1>Cars and car ownership in Ireland</h1>
+  <p class="lede">How has car ownership changed since the 1980s, what drives it, how many households now run two or more cars, and how has the way people travel changed?</p>
+  <div class="meta"><span>Source: Central Statistics Office (CSO) PxStat. Data built <span id="updated"></span>. <a href="#notes">Sources and definitions</a></span>
+    <span class="seg theme-btn" id="f-theme" aria-label="Colour theme">
+      <button type="button" data-v="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-v="light" aria-pressed="false">Light</button>
+      <button type="button" data-v="dark" aria-pressed="false">Dark</button></span></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#ownership">Ownership over time</a><a href="#households">Two-plus car households</a>
+    <a href="#drivers">What drives ownership</a><a href="#modal">How people travel</a><a href="#notes">Sources</a>
+  </nav>
+</header>
+
+<div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+<div class="filters" role="region" aria-label="Filters">
+  <div class="wrap">
+    <label>Census year <select id="f-year"></select></label>
+    <label>Highlight county <select id="f-county"><option value="">None</option></select></label>
+    <label>County factor <select id="f-factor"></select></label>
+    <label>Commuting base <span class="seg" id="f-base">
+      <button type="button" data-v="travelling" aria-pressed="true">People who travel</button>
+      <button type="button" data-v="all" aria-pressed="false">All workers</button></span></label>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="ownership">
+    <h2>Car ownership over time</h2>
+    <p class="intro">The number of private cars on the road has more than tripled since 1985. Ownership per adult climbed steeply to 2007, fell back in the recession, and has been rising slowly since.</p>
+    <div class="grid">
+      <div class="card wide" data-chart="fleet"></div>
+      <div class="card" data-chart="registrations"></div>
+      <div class="card" data-chart="licences"></div>
+    </div>
+  </section>
+
+  <section id="households">
+    <h2>Two-plus car households</h2>
+    <p class="intro">Census counts of private households by the number of cars they have. The two-car household has become the norm outside the cities.</p>
+    <div class="grid">
+      <div class="card" data-chart="hhStack"></div>
+      <div class="card" data-chart="townRural"></div>
+      <div class="card" data-chart="map"></div>
+      <div class="card" data-chart="countyDumbbell"></div>
+      <div class="card wide" data-chart="settlement"></div>
+    </div>
+  </section>
+
+  <section id="drivers">
+    <h2>What drives car ownership</h2>
+    <p class="intro">Over time, ownership has tracked jobs and incomes more than fuel prices. Between counties, it's where people live and how they commute that matter, not how much they earn.</p>
+    <div class="grid">
+      <div class="card" data-chart="index"></div>
+      <div class="card" data-chart="fuel"></div>
+      <div class="card" data-chart="scatter"></div>
+      <div class="card" data-chart="licenceAge"></div>
+      <div class="card wide" data-chart="silc"></div>
+    </div>
+  </section>
+
+  <section id="modal">
+    <h2>How people travel</h2>
+    <p class="intro">The car's share of commuting rose from the 1980s to a peak in 2011 and has barely moved since. What changed in 2022 was working from home, which took a large bite out of commuting overall.</p>
+    <div class="grid">
+      <div class="card wide" data-chart="commute"></div>
+      <div class="card" data-chart="nts"></div>
+      <div class="card" data-chart="access"></div>
+    </div>
+  </section>
+
+  <section id="notes" class="notes">
+    <h2>Sources and definitions</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Definitions</h3>
+        <ul>
+          <li><b>Licensed private cars</b>: cars under current licence (motor tax) at year end (CSO EIIEEA25, with the latest year from TTA02, which matches it). <b>Adults</b> = people aged 15 and over in the April population estimate.</li>
+          <li><b>Households by number of cars</b>: private households in permanent housing units, Census of Population. 2002 and 2006 count cars for the household's exclusive use. Households that didn't state a number are excluded from the shares.</li>
+          <li><b>Towns (1,500+) vs rural and small towns</b>: the Census aggregate town area (settlements of 1,500 or more people) against everywhere else. For 2011 to 2022 this is rebuilt from the town-size classes so the series is consistent.</li>
+          <li><b>Commuting shares</b>: people aged 15 and over at work, from Census counts (CNA01 for 1981 to 2016; Census 2022 small-area tables for 2022). "People who travel" leaves out those who work mainly at home. Before 2002 the Census category for no journey to work included farmers living on their farms, so working from home looks high in 1981 to 1991. "Other" includes vans and lorries. People who didn't state a means of travel are excluded.</li>
+          <li><b>Journeys</b> (National Travel Survey): share of all journeys by adults aged 18 and over on the survey day.</li>
+          <li><b>Real income</b>: county disposable income per person divided by the CPI (all items). <b>Real fuel prices</b> are the petrol and diesel CPIs divided by the all-items CPI, so 100 means fuel prices rose in line with prices generally.</li>
+          <li><b>Rural share</b> by county is from Census 2011, the latest year published by county for town and rural areas.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>CSO tables used</h3><div id="src"></div></div>
+    </div>
+  </section>
+</main>
+<footer class="page wrap notes">Built from CSO PxStat open data (CC BY 4.0). Charts drawn with d3 (ISC licence).</footer>
+<div id="tip" role="status" aria-live="polite"></div>
+<script src="d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
